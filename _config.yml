@@ -147,8 +147,7 @@ collections:
       layout: post
     output: true
   projects:
-    output: true
-    permalink: /projects/:path/
+    output: false
 
 # -----------------------------------------------------------------------------
 # Jekyll settings

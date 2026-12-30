@@ -33,4 +33,4 @@ Currently I am digging into
  - smart contract security
  - zero-knowledge proofs and multi-party computation
 
-For more details, see my [publications]({{ '/publications/' | relative_url }}) and [CV]({{ site.cv_pdf | relative_url }}).
+For more details, see my [research]({{ '/research/' | relative_url }}) and [CV]({{ site.cv_pdf | relative_url }}).

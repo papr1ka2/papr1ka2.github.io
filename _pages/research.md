@@ -1,17 +1,22 @@
 ---
 layout: page
-title: projects
-permalink: /projects/
+title: research
+permalink: /research/
 nav: true
-nav_order: 3
+nav_order: 2
 ---
 
-<!-- pages/projects.md -->
+<h2 id="papers">Papers</h2>
+
+{% bibliography --template publication %}
+
+<h2 id="projects">Projects</h2>
+
 {% assign sorted_projects = site.projects | sort: "importance" %}
 
 <ul class="post-list">
   {% for project in sorted_projects %}
-    <li>
+    <li id="{{ project.slug }}">
       <h3>
         <span class="post-title">{{ project.title }}</span>
       </h3>

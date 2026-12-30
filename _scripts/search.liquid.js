@@ -93,7 +93,11 @@ ninja.data = [
           section: "{{ collection.label | capitalize }}",
           {%- unless item.inline -%}
             handler: () => {
-              window.location.href = "{{ item.url | relative_url }}";
+              {% if collection.label == 'projects' %}
+                window.location.href = "{{ '/research/' | relative_url }}#{{ item.slug }}";
+              {% else %}
+                window.location.href = "{{ item.url | relative_url }}";
+              {% endif %}
             },
           {%- endunless -%}
         },

@@ -1,8 +1,25 @@
 ---
 ---
-<h2 class="h3" id="{{ entry.key }}">
-  <a class="post-title" href="{{ entry.url }}">{{ entry.title | escape }}</a>
-</h2>
+<h3 id="{{ entry.key }}">
+  <span class="post-title">{{ entry.title | escape }}</span>
+</h3>
+<p class="post-meta project-links">
+  {% if entry.eprint %}
+    <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">
+      <i class="ai ai-arxiv"></i> arXiv
+    </a>
+    &nbsp; &middot; &nbsp;
+    <a href="https://arxiv.org/pdf/{{ entry.eprint }}" target="_blank" rel="noopener noreferrer">
+      <i class="fa-regular fa-file-pdf"></i> PDF
+    </a>
+    &nbsp; &middot; &nbsp; {{ entry.year }}
+  {% else %}
+    <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">
+      <i class="fa-solid fa-file-lines"></i> OpenReview
+    </a>
+    &nbsp; &middot; &nbsp; {{ entry.abbr | default: entry.booktitle }} {{ entry.year }}
+  {% endif %}
+</p>
 {%- capture authors -%}
   {%- for author in entry.author_array -%}
     {%- unless forloop.first %}, {% endunless -%}
@@ -16,16 +33,8 @@
 {% if entry.team %}
   <details>
     <summary>{{ entry.team }} · {{ entry.author_array | size }} authors</summary>
-    {{ authors }}
+    <p>{{ authors }}</p>
   </details>
 {% else %}
-  <div>{{ authors }}</div>
+  <p>{{ authors }}</p>
 {% endif %}
-<p class="post-meta project-links">
-  {% if entry.eprint %}
-    <a href="{{ entry.url }}">arXiv:{{ entry.eprint }}</a> · {{ entry.year }}
-    · <a href="https://arxiv.org/pdf/{{ entry.eprint }}" aria-label="PDF of {{ entry.title | escape }}">PDF</a>
-  {% else %}
-    {{ entry.abbr | default: entry.booktitle }} {{ entry.year }} · <a href="{{ entry.url }}">OpenReview</a>
-  {% endif %}
-</p>
