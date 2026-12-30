@@ -16,19 +16,12 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "nav-publications",
-          title: "publications",
+        },{id: "nav-research",
+          title: "research",
           description: "",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/publications/";
-          },
-        },{id: "nav-projects",
-          title: "projects",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/projects/";
+            window.location.href = "/research/";
           },
         },{id: "post-hello-world",
         
@@ -45,5 +38,7 @@ ninja.data = [{
           title: 'DARPA&#39;s AIxCC Team Atlanta',
           description: "Winning entry of DARPA&#39;s AI Cyber Challenge (AIxCC). ATLANTIS, an AI-driven cyber reasoning system.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/team_atlanta/";
+              
+                window.location.href = "/research/#team_atlanta";
+              
             },},];
