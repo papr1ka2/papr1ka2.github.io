@@ -1,0 +1,31 @@
+---
+---
+<h2 class="h3" id="{{ entry.key }}">
+  <a class="post-title" href="{{ entry.url }}">{{ entry.title | escape }}</a>
+</h2>
+{%- capture authors -%}
+  {%- for author in entry.author_array -%}
+    {%- unless forloop.first %}, {% endunless -%}
+    {%- if site.scholar.first_name contains author.first and site.scholar.last_name contains author.last -%}
+      <strong>{{ author.first }} {{ author.last }}</strong>
+    {%- else -%}
+      {{ author.first }} {{ author.last }}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{% if entry.team %}
+  <details>
+    <summary>{{ entry.team }} · {{ entry.author_array | size }} authors</summary>
+    {{ authors }}
+  </details>
+{% else %}
+  <div>{{ authors }}</div>
+{% endif %}
+<p class="post-meta project-links">
+  {% if entry.eprint %}
+    <a href="{{ entry.url }}">arXiv:{{ entry.eprint }}</a> · {{ entry.year }}
+    · <a href="https://arxiv.org/pdf/{{ entry.eprint }}" aria-label="PDF of {{ entry.title | escape }}">PDF</a>
+  {% else %}
+    {{ entry.abbr | default: entry.booktitle }} {{ entry.year }} · <a href="{{ entry.url }}">OpenReview</a>
+  {% endif %}
+</p>

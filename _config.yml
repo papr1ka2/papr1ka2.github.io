@@ -194,9 +194,7 @@ exclude:
   # books
   - _books/
   - _pages/books.md
-  # publications
   - _bibliography/
-  - _pages/publications.md
   # dropdown
   - _pages/dropdown.md
   # teaching
@@ -281,6 +279,12 @@ display_categories: [] # these categories will be displayed on the front page of
 scholar:
   source: /_bibliography
   bibliography: papers.bib
+  bibliography_list_attributes:
+    class: post-list
+  sort_by: year
+  order: descending
+  first_name: ["Gye Jin", "Gyejin"]
+  last_name: ["Lee"]
 # scholar:
 #   last_name: [Einstein]
 #   first_name: [Albert, A.]
