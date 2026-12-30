@@ -1445,15 +1445,66 @@ figure.cover {
   }
 }
 
-/* Projects list — reuses .post-list typography from above */
-.project-links a {
-  color: var(--global-text-color-light);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
+/* Research shares the project list typography without changing the blog. */
+.research-section {
+  margin-top: 2rem;
 
-.project-links a:hover {
-  text-decoration: underline;
-  color: var(--global-theme-color);
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--global-divider-color);
+    }
+  }
+
+  .post-list {
+    margin-bottom: 0;
+
+    > li {
+      padding: 1.25rem 0;
+      scroll-margin-top: 66px;
+
+      > p:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    > li + li {
+      border-top: 1px solid var(--global-divider-color);
+    }
+
+    h3 {
+      margin-bottom: 0.35rem;
+      font-size: 1.3rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .project-links {
+      margin-bottom: 0.35rem;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        color: var(--global-theme-color);
+      }
+    }
+
+    .paper-venue {
+      font-weight: 500;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+  }
 }

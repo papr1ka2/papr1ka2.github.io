@@ -1,9 +1,14 @@
 ---
 ---
 <h3 id="{{ entry.key }}">
-  <span class="post-title">{{ entry.title | escape }}</span>
+  <a class="post-title" href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ entry.title | escape }}</a>
 </h3>
 <p class="post-meta project-links">
+  <span class="paper-venue">
+    {%- if entry.booktitle %}{{ entry.abbr | default: entry.booktitle }} {% endif -%}
+    {{ entry.year }}{% if entry.note %} ({{ entry.note | escape }}){% endif -%}
+  </span>
+  &nbsp; &middot; &nbsp;
   {% if entry.eprint %}
     <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">
       <i class="ai ai-arxiv"></i> arXiv
@@ -12,12 +17,10 @@
     <a href="https://arxiv.org/pdf/{{ entry.eprint }}" target="_blank" rel="noopener noreferrer">
       <i class="fa-regular fa-file-pdf"></i> PDF
     </a>
-    &nbsp; &middot; &nbsp; {{ entry.year }}
   {% else %}
     <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">
       <i class="fa-solid fa-file-lines"></i> OpenReview
     </a>
-    &nbsp; &middot; &nbsp; {{ entry.abbr | default: entry.booktitle }} {{ entry.year }}
   {% endif %}
 </p>
 {%- capture authors -%}
